@@ -44,7 +44,19 @@
     .cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
     .card {display:flex;flex-direction:column;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:27px;box-shadow:0 8px 26px #0b28400a;transition:transform .2s,box-shadow .2s}
     .card:hover {transform:translateY(-4px);box-shadow:0 14px 30px #0b284019}
-    .symbol {width:52px;height:52px;background:#dff5f5;color:#076f80;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px}
+    .svg-defs {position:absolute;width:0;height:0;overflow:hidden}
+    .icon {width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .symbol {width:60px;height:60px;background:linear-gradient(145deg,#d9efff,#d7f8f2);color:#08758e;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+    .symbol .icon {width:31px;height:31px;stroke-width:1.7}
+    .card:nth-child(even) .symbol {background:linear-gradient(145deg,#d8f8ee,#d6f3fc);color:#087d78}
+    .with-icon {display:flex;align-items:center;gap:12px}
+    .section-icon {width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(145deg,#076c7e,#12a49e);box-shadow:0 5px 12px #087e822a}
+    .section-icon .icon {width:24px;height:24px}
+    .panel h3.with-icon {margin-bottom:17px}
+    .skill .tiny-icon {width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+    .credential .icon {width:22px;height:22px;vertical-align:-5px;margin-right:6px;color:#087c88}
+    .partner-link {display:inline-block;margin-top:7px;color:#087e87;font-weight:700;font-size:.83rem;text-decoration:underline;text-underline-offset:3px}
+    .partner-link:hover {color:#074a64}
     .card h3 {font-size:1.23rem;line-height:1.3;margin-bottom:12px}
     .card p {color:var(--muted);font-size:.94rem;margin:0 0 18px}
     .pill-row {display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;margin-bottom:19px}
@@ -62,7 +74,7 @@
     .highlight li:before {content:"✓";position:absolute;left:0;top:11px;color:var(--teal);font-weight:900}
     #about {background:#e9f4f7}
     #about p {color:#3a5768;max-width:900px}
-    .credential-row {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .credential-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     .credential {padding:21px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;font-size:.9rem}
     .credential small {display:block;color:var(--muted);font-weight:500;margin-top:6px}
     footer {background:var(--deep);color:#d8e9f1;padding:50px 0}
@@ -86,6 +98,22 @@
   </style>
 </head>
 <body>
+  <!-- Crisp, self-contained line icons: no third-party files or scripts required. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="svg-defs" viewBox="0 0 24 24">
+    <symbol id="ic-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 17v-5m5 5V7m5 10v-8"/></symbol>
+    <symbol id="ic-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4m-7 0 3 3m-6-6 9 9M3 21l6-6m-5-3 8-8 8 8-8 8-8-8Z"/><path d="m2 22 5-5M9 9l6 6"/></symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-3 18"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2H3Zm14-16a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5v1h-3"/></symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.5 2.4 1.1 2.2-1.3 2.8 2.8-1.3 2.2 1.1 2.4L24 12v4l-2.5.7-1.1 2.4 1.3 2.2-2.8 2.8-2.2-1.3-2.4 1.1L14 24h-4l-.7-2.5-2.4-1.1-2.2 1.3-2.8-2.8 1.3-2.2-1.1-2.4L0 16v-4l2.5-.7 1.1-2.4-1.3-2.2 2.8-2.8 2.2 1.3 2.4-1.1L10 2Z" transform="translate(1 0) scale(.91)"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><circle cx="11" cy="13" r="1"/><path d="m16 8 6-6m-6 0v6h6"/></symbol>
+    <symbol id="ic-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v6c4 3 8 3 12 0v-6m4-3v8"/></symbol>
+    <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .4l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.4l-3 3a5 5 0 0 0 7 7l2-2"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-6 6-6 14 0 20m0-20c6 6 6 14 0 20"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 6-4 9-9 10-5-1-9-4-9-10V6l9-4Zm-4 10 3 3 5-6"/></symbol>
+  </svg>
+
   <header>
     <div class="container nav">
       <a class="logo" href="#top">Fikru <span>Mekonnen</span></a>
@@ -114,25 +142,25 @@
     </div>
 
     <section id="projects" class="container">
-      <div class="section-head"><div><h2>Featured Projects</h2><div class="accent-line"></div><p class="section-note">A selection of professional initiatives and personal learning projects. Each card links directly to its GitHub repository.</p></div></div>
+      <div class="section-head"><div><h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-layers"/></svg></span>Featured Projects</h2><div class="accent-line"></div><p class="section-note">A selection of professional initiatives and personal learning projects. Each card links directly to its GitHub repository.</p></div></div>
       <div class="cards">
-        <article class="card"><div class="symbol">📊</div><h3>Immunization IG Gap Tracking Dashboard</h3><p>A REDCap and Power BI approach to organizing, tracking, and reviewing issues raised during updates to the national immunization messaging implementation guide.</p><div class="pill-row"><span class="pill">REDCap</span><span class="pill">Power BI</span><span class="pill">HL7 v2.5.1</span></div><a class="view" href="https://github.com/Fikru04/immunization-ig-gap-tracking-dashboard" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
-        <article class="card"><div class="symbol">🧬</div><h3>HL7 Immunization Quality Demo</h3><p>An educational repository exploring HL7 immunization messaging and data-quality concepts using synthetic examples. Development is ongoing.</p><div class="pill-row"><span class="pill">HL7 v2.5.1</span><span class="pill">Immunization</span><span class="pill">Learning project</span></div><a class="view" href="https://github.com/Fikru04/hl7-immunization-quality-demo" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
-        <article class="card"><div class="symbol">🔗</div><h3>FHIR Learning Lab</h3><p>Hands-on FHIR R4 learning with synthetic Patient resources, HAPI FHIR test-server API requests, searches, resource updates, and validation exercises. Additional modules are in progress.</p><div class="pill-row"><span class="pill">FHIR R4</span><span class="pill">REST APIs</span><span class="pill">JSON</span></div><a class="view" href="https://github.com/Fikru04/fhir-learning-lab" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
-        <article class="card"><div class="symbol">🌍</div><h3>GEEKS Ethiopia Digital Health Fellowship</h3><p>A portfolio of digital-health mentorship, workforce development, and capacity-building work supporting informatics fellows in Ethiopia.</p><div class="pill-row"><span class="pill">Global health</span><span class="pill">Mentorship</span><span class="pill">Digital health</span></div><a class="view" href="https://github.com/Fikru04/GEEKS-ethiopia-digital-health-fellowship" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="chart icon"><use href="#ic-chart"/></svg></div><h3>Immunization IG Gap Tracking Dashboard</h3><p>A REDCap and Power BI approach to organizing, tracking, and reviewing issues raised during updates to the national immunization messaging implementation guide.</p><div class="pill-row"><span class="pill">REDCap</span><span class="pill">Power BI</span><span class="pill">HL7 v2.5.1</span></div><a class="view" href="https://github.com/Fikru04/immunization-ig-gap-tracking-dashboard" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="code icon"><use href="#ic-code"/></svg></div><h3>HL7 Immunization Quality Demo</h3><p>An educational repository exploring HL7 immunization messaging and data-quality concepts using synthetic examples. Development is ongoing.</p><div class="pill-row"><span class="pill">HL7 v2.5.1</span><span class="pill">Immunization</span><span class="pill">Learning project</span></div><a class="view" href="https://github.com/Fikru04/hl7-immunization-quality-demo" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="layers icon"><use href="#ic-layers"/></svg></div><h3>FHIR Learning Lab</h3><p>Hands-on FHIR R4 learning with synthetic Patient resources, HAPI FHIR test-server API requests, searches, resource updates, and validation exercises. Additional modules are in progress.</p><div class="pill-row"><span class="pill">FHIR R4</span><span class="pill">REST APIs</span><span class="pill">JSON</span></div><a class="view" href="https://github.com/Fikru04/fhir-learning-lab" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="users icon"><use href="#ic-users"/></svg></div><h3>GEEKS Ethiopia Digital Health Fellowship</h3><p>A portfolio of digital-health mentorship, workforce development, and capacity-building work supporting informatics fellows in Ethiopia.</p><div class="pill-row"><span class="pill">Global health</span><span class="pill">Mentorship</span><span class="pill">Digital health</span></div><a class="view" href="https://github.com/Fikru04/GEEKS-ethiopia-digital-health-fellowship" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
       </div>
     </section>
 
     <section id="expertise" class="container" style="padding-top:0">
       <div class="two-col">
-        <div class="panel"><h3>Core Expertise</h3><div class="skill-cloud"><span class="skill">HL7 v2.5.1</span><span class="skill">Immunization Information Systems</span><span class="skill">Implementation Guides</span><span class="skill">IGAMT &amp; P-ACT</span><span class="skill">FHIR R4 (foundational)</span><span class="skill">REDCap</span><span class="skill">Power BI</span><span class="skill">Epidemiology</span><span class="skill">Public Health Surveillance</span><span class="skill">Data Quality</span><span class="skill">Laboratory Quality Systems</span><span class="skill">Workforce Development</span></div></div>
-        <div class="panel"><h3>Professional Highlights</h3><ul class="highlight"><li>Public Health Informatics Fellow at CDC, supporting immunization data interoperability.</li><li>Contributor to national HL7 v2.5.1 immunization implementation guide update activities.</li><li>Experience supporting jurisdictional IIS teams and digitizing local implementation guides.</li><li>International experience in laboratory services, disease surveillance, and digital health capacity building.</li></ul></div>
+        <div class="panel"><h3 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-gear"/></svg></span>Core Expertise</h3><div class="skill-cloud"><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-link"/></svg>HL7 v2.5.1</span><span class="skill">Immunization Information Systems</span><span class="skill">Implementation Guides</span><span class="skill">IGAMT &amp; P-ACT</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-layers"/></svg>FHIR R4 (foundational)</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-chart"/></svg>REDCap</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-chart"/></svg>Power BI</span><span class="skill">Epidemiology</span><span class="skill">Public Health Surveillance</span><span class="skill">Data Quality</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-shield"/></svg>Laboratory Quality Systems</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-users"/></svg>Workforce Development</span></div></div>
+        <div class="panel"><h3 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-target"/></svg></span>Professional Highlights</h3><ul class="highlight"><li>Public Health Informatics Fellow at CDC, supporting immunization data interoperability.</li><li>Contributor to national HL7 v2.5.1 immunization implementation guide update activities.</li><li>Experience supporting jurisdictional IIS teams and digitizing local implementation guides.</li><li>International experience in laboratory services, disease surveillance, and digital health capacity building.</li></ul></div>
       </div>
     </section>
 
     <section id="about"><div class="container"><h2>About Me</h2><div class="accent-line"></div><p style="margin-top:22px">I bring more than two decades of experience across laboratory science, public health, academic leadership, surveillance, and health informatics. My career began with clinical laboratory practice and laboratory quality improvement before expanding into epidemiology, digital health, and public health data interoperability.</p><p>In my CDC fellowship, I have supported HL7 v2.5.1 immunization messaging implementation guide work and collaborated with jurisdictional Immunization Information System teams. I also continue building hands-on FHIR R4 skills through structured training and personal practice projects. My goal is to help public health teams turn complex data requirements into practical, useful solutions.</p></div></section>
 
-    <section id="education" class="container"><h2>Education &amp; Credentials</h2><div class="accent-line"></div><div class="credential-row" style="margin-top:24px"><div class="credential">MPH — Epidemiology<small>Jimma University</small></div><div class="credential">MSc — Health Professionals Education<small>Edna Adan University</small></div><div class="credential">BSc — Medical Laboratory Technology<small>Addis Ababa University</small></div></div><p class="section-note" style="margin-top:17px">Additional professional training includes AIRA's Immunization Messaging Course, Fundamentals of IIS: HL7 Basics, and Advanced HL7 for IIS.</p></section>
+    <section id="education" class="container"><h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-graduation"/></svg></span>Education &amp; Credentials</h2><div class="accent-line"></div><div class="credential-row" style="margin-top:24px"><div class="credential">MPH — Epidemiology<small>Jimma University</small></div><div class="credential">MSc — Health Professionals Education<small>Degree awarded by Edna Adan University, Somaliland.<br>Completed with teaching collaboration through the King’s Somaliland Partnership, King’s College London (UK).</small><a class="partner-link" href="https://www.kcl.ac.uk/ksp" target="_blank" rel="noopener noreferrer">About the partnership ↗</a></div><div class="credential">BSc — Medical Laboratory Technology<small>Addis Ababa University</small></div></div><p class="section-note" style="margin-top:17px">Additional professional training includes AIRA's Immunization Messaging Course, Fundamentals of IIS: HL7 Basics, and Advanced HL7 for IIS.</p></section>
   </main>
 
   <footer id="contact"><div class="container"><h2>Let's Connect</h2><p>Interested in public health informatics, immunization interoperability, digital health, laboratory systems, or global health collaboration? I'd be glad to connect.</p><div class="footer-links"><a href="mailto:fdhaleluya0@gmail.com">Email me ↗</a><a href="https://github.com/Fikru04" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/fikru-mekonnen-b51b4493/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="fineprint">© 2026 Fikru Mekonnen · Portfolio projects include professional experience and independently developed learning materials.</div></div></footer>
