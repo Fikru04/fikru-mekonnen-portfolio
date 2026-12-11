@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fikru Mekonnen's portfolio in public health informatics, immunization interoperability, digital health, and laboratory science.">
+  <meta name="theme-color" content="#0b2840">
+  <title>Fikru Mekonnen | Public Health Informatics Portfolio</title>
+  <style>
+    :root { --navy:#0b2840; --deep:#071d30; --teal:#0f9996; --blue:#167bbb; --muted:#536777; --line:#dfe9ee; --paper:#ffffff; --wash:#f5fafc; }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+    body {margin:0;background:var(--wash);color:var(--navy);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a {color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible {outline:3px solid #f7ae55;outline-offset:3px}
+    .container {width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    header {background:var(--deep);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 22px #061a2c24}
+    .nav {min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo {font-size:1.18rem;font-weight:800;letter-spacing:.01em}
+    .logo span {color:#61d9ce}
+    nav {display:flex;flex-wrap:wrap;gap:24px;font-size:.9rem;font-weight:600}
+    nav a:hover {color:#6ce6d7}
+    .hero {position:relative;overflow:hidden;background:linear-gradient(125deg,#eaf8fb 0%,#fff 54%,#eaf5fb 100%);border-bottom:1px solid var(--line)}
+    .hero:after {content:"";position:absolute;right:-140px;top:-230px;width:640px;height:640px;border-radius:50%;border:95px solid #24a8bd10;pointer-events:none}
+    .hero-grid {position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .85fr;align-items:center;gap:64px;padding:90px 0}
+    .eyebrow {display:inline-block;color:#087c87;background:#d8f4f1;border:1px solid #aee6e1;font-size:.77rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:8px 13px;border-radius:100px}
+    h1,h2,h3,p {margin-top:0}
+    h1 {font-size:clamp(2.8rem,6vw,5.1rem);letter-spacing:-.055em;line-height:1.06;margin:20px 0}
+    .gradient {background:linear-gradient(90deg,#0a758f,#0aa89e);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .tagline {font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:750;line-height:1.42;max-width:700px}
+    .lead {color:var(--muted);max-width:640px;font-size:1.04rem}
+    .actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--navy);color:#fff;font-size:.93rem;font-weight:750;border-radius:11px;padding:13px 20px;transition:transform .2s,box-shadow .2s}
+    .btn:hover {transform:translateY(-2px);box-shadow:0 9px 18px #07314b30}
+    .btn.secondary {color:var(--navy);background:#fff;border:1px solid #afcbd5}
+    .portrait-wrap {position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:1/1;border-radius:42% 42% 27% 27%;background:linear-gradient(135deg,#9bd9e5,#058e9e);padding:9px;box-shadow:0 25px 65px #0b45602b}
+    .portrait {width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:40% 40% 25% 25%;display:block;background:#dcecf2}
+    .photo-caption {position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#fff;white-space:nowrap;border-radius:100px;border:1px solid var(--line);box-shadow:0 10px 28px #0d335422;padding:10px 19px;font-size:.79rem;font-weight:800;color:#0b6374}
+    section {padding:72px 0}
+    .section-head {display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:25px}
+    h2 {font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.035em;line-height:1.2;margin:0}
+    .section-note {color:var(--muted);max-width:560px;font-size:.95rem;margin:12px 0 0}
+    .accent-line {width:55px;height:5px;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--teal));margin:15px 0 0}
+    .cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .card {display:flex;flex-direction:column;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:27px;box-shadow:0 8px 26px #0b28400a;transition:transform .2s,box-shadow .2s}
+    .card:hover {transform:translateY(-4px);box-shadow:0 14px 30px #0b284019}
+    .symbol {width:52px;height:52px;background:#dff5f5;color:#076f80;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px}
+    .card h3 {font-size:1.23rem;line-height:1.3;margin-bottom:12px}
+    .card p {color:var(--muted);font-size:.94rem;margin:0 0 18px}
+    .pill-row {display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;margin-bottom:19px}
+    .pill {font-size:.72rem;font-weight:700;background:#edf6f8;color:#25657b;border-radius:50px;padding:4px 9px}
+    .view {color:#067e87;font-weight:800;font-size:.9rem}
+    .view:hover {text-decoration:underline}
+    .two-col {display:grid;grid-template-columns:1fr 1fr;gap:30px}
+    .panel {background:#fff;border:1px solid var(--line);border-radius:19px;padding:30px}
+    .panel h3 {font-size:1.17rem;margin-bottom:16px}
+    .skill-cloud {display:flex;flex-wrap:wrap;gap:10px}
+    .skill {background:#eaf5f8;border:1px solid #d4e9f0;border-radius:11px;padding:8px 12px;font-size:.87rem;font-weight:650;color:#24556b}
+    .highlight {padding:0;list-style:none;margin:0}
+    .highlight li {padding:11px 0 11px 29px;position:relative;border-bottom:1px solid var(--line);color:var(--muted)}
+    .highlight li:last-child {border:0}
+    .highlight li:before {content:"✓";position:absolute;left:0;top:11px;color:var(--teal);font-weight:900}
+    #about {background:#e9f4f7}
+    #about p {color:#3a5768;max-width:900px}
+    .credential-row {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .credential {padding:21px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;font-size:.9rem}
+    .credential small {display:block;color:var(--muted);font-weight:500;margin-top:6px}
+    footer {background:var(--deep);color:#d8e9f1;padding:50px 0}
+    footer h2 {color:white;margin-bottom:12px}
+    footer p {max-width:670px;color:#b2c9d7}
+    .footer-links {display:flex;flex-wrap:wrap;gap:13px;margin-top:20px}
+    .footer-links a {color:#fff;border:1px solid #507080;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.9rem}
+    .footer-links a:hover {background:#12415a}
+    .fineprint {color:#9bb8c7;font-size:.78rem;margin-top:30px}
+    @media(max-width:760px) {
+      .nav {padding:16px 0;align-items:flex-start;flex-direction:column;gap:12px}
+      nav {gap:16px;font-size:.82rem}
+      .hero-grid {grid-template-columns:1fr;gap:35px;padding:58px 0 70px}
+      .portrait-wrap {width:min(77vw,310px);grid-row:1}
+      .cards,.two-col {grid-template-columns:1fr}
+      .credential-row {grid-template-columns:1fr}
+      section {padding:52px 0}
+      .panel {padding:23px}
+    }
+    @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}.btn,.card {transition:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">Fikru <span>Mekonnen</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Public health • Data • Technology</span>
+          <h1>Fikru<br><span class="gradient">Mekonnen</span></h1>
+          <p class="tagline">Public Health Informatics | HL7 &amp; FHIR Interoperability | Global Health</p>
+          <p class="lead">Turning health data standards into practical public health solutions. My work connects laboratory science, disease surveillance, immunization information systems, and data modernization.</p>
+          <div class="actions"><a class="btn" href="#projects">Explore my projects ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/fikru-mekonnen-b51b4493/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
+        </div>
+        <div class="portrait-wrap">
+          <!-- This uses your public GitHub profile picture. Later, replace the src with images/profile.jpg for a dedicated professional photo. -->
+          <img class="portrait" src="https://github.com/Fikru04.png" alt="Fikru Mekonnen professional profile photograph">
+          <span class="photo-caption">Public Health Informatics &amp; Global Health</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="projects" class="container">
+      <div class="section-head"><div><h2>Featured Projects</h2><div class="accent-line"></div><p class="section-note">A selection of professional initiatives and personal learning projects. Each card links directly to its GitHub repository.</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="symbol">📊</div><h3>Immunization IG Gap Tracking Dashboard</h3><p>A REDCap and Power BI approach to organizing, tracking, and reviewing issues raised during updates to the national immunization messaging implementation guide.</p><div class="pill-row"><span class="pill">REDCap</span><span class="pill">Power BI</span><span class="pill">HL7 v2.5.1</span></div><a class="view" href="https://github.com/Fikru04/immunization-ig-gap-tracking-dashboard" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol">🧬</div><h3>HL7 Immunization Quality Demo</h3><p>An educational repository exploring HL7 immunization messaging and data-quality concepts using synthetic examples. Development is ongoing.</p><div class="pill-row"><span class="pill">HL7 v2.5.1</span><span class="pill">Immunization</span><span class="pill">Learning project</span></div><a class="view" href="https://github.com/Fikru04/hl7-immunization-quality-demo" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol">🔗</div><h3>FHIR Learning Lab</h3><p>Hands-on FHIR R4 learning with synthetic Patient resources, HAPI FHIR test-server API requests, searches, resource updates, and validation exercises. Additional modules are in progress.</p><div class="pill-row"><span class="pill">FHIR R4</span><span class="pill">REST APIs</span><span class="pill">JSON</span></div><a class="view" href="https://github.com/Fikru04/fhir-learning-lab" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol">🌍</div><h3>GEEKS Ethiopia Digital Health Fellowship</h3><p>A portfolio of digital-health mentorship, workforce development, and capacity-building work supporting informatics fellows in Ethiopia.</p><div class="pill-row"><span class="pill">Global health</span><span class="pill">Mentorship</span><span class="pill">Digital health</span></div><a class="view" href="https://github.com/Fikru04/GEEKS-ethiopia-digital-health-fellowship" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+      </div>
+    </section>
+
+    <section id="expertise" class="container" style="padding-top:0">
+      <div class="two-col">
+        <div class="panel"><h3>Core Expertise</h3><div class="skill-cloud"><span class="skill">HL7 v2.5.1</span><span class="skill">Immunization Information Systems</span><span class="skill">Implementation Guides</span><span class="skill">IGAMT &amp; P-ACT</span><span class="skill">FHIR R4 (foundational)</span><span class="skill">REDCap</span><span class="skill">Power BI</span><span class="skill">Epidemiology</span><span class="skill">Public Health Surveillance</span><span class="skill">Data Quality</span><span class="skill">Laboratory Quality Systems</span><span class="skill">Workforce Development</span></div></div>
+        <div class="panel"><h3>Professional Highlights</h3><ul class="highlight"><li>Public Health Informatics Fellow at CDC, supporting immunization data interoperability.</li><li>Contributor to national HL7 v2.5.1 immunization implementation guide update activities.</li><li>Experience supporting jurisdictional IIS teams and digitizing local implementation guides.</li><li>International experience in laboratory services, disease surveillance, and digital health capacity building.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="about"><div class="container"><h2>About Me</h2><div class="accent-line"></div><p style="margin-top:22px">I bring more than two decades of experience across laboratory science, public health, academic leadership, surveillance, and health informatics. My career began with clinical laboratory practice and laboratory quality improvement before expanding into epidemiology, digital health, and public health data interoperability.</p><p>In my CDC fellowship, I have supported HL7 v2.5.1 immunization messaging implementation guide work and collaborated with jurisdictional Immunization Information System teams. I also continue building hands-on FHIR R4 skills through structured training and personal practice projects. My goal is to help public health teams turn complex data requirements into practical, useful solutions.</p></div></section>
+
+    <section id="education" class="container"><h2>Education &amp; Credentials</h2><div class="accent-line"></div><div class="credential-row" style="margin-top:24px"><div class="credential">MPH — Epidemiology<small>Jimma University</small></div><div class="credential">MSc — Health Professionals Education<small>Edna Adan University</small></div><div class="credential">BSc — Medical Laboratory Technology<small>Addis Ababa University</small></div></div><p class="section-note" style="margin-top:17px">Additional professional training includes AIRA's Immunization Messaging Course, Fundamentals of IIS: HL7 Basics, and Advanced HL7 for IIS.</p></section>
+  </main>
+
+  <footer id="contact"><div class="container"><h2>Let's Connect</h2><p>Interested in public health informatics, immunization interoperability, digital health, laboratory systems, or global health collaboration? I'd be glad to connect.</p><div class="footer-links"><a href="mailto:fdhaleluya0@gmail.com">Email me ↗</a><a href="https://github.com/Fikru04" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/fikru-mekonnen-b51b4493/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="fineprint">© 2026 Fikru Mekonnen · Portfolio projects include professional experience and independently developed learning materials.</div></div></footer>
+</body>
+</html>
