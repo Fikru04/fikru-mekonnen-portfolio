@@ -95,11 +95,47 @@
       .panel {padding:23px}
     }
     @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}.btn,.card {transition:none}}
+
+    .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+    .cert-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 26px #0b28400a;transition:transform .2s,box-shadow .2s}
+    .cert-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0b284019}
+    .cert-card a.image-link{display:block;background:linear-gradient(135deg,#e8f5f7,#eff5fc);padding:14px}
+    .cert-card img{display:block;width:100%;height:156px;object-fit:contain;border-radius:7px;background:#fff}
+    .cert-card-body{padding:17px 19px 20px;display:flex;flex-direction:column;flex:1}
+    .cert-card h3{font-size:1rem;line-height:1.33;margin:0 0 6px}
+    .cert-card p{font-size:.82rem;color:var(--muted);line-height:1.55;margin:0 0 12px}
+    .cert-card .view{margin-top:auto;font-size:.83rem}
+    .mini-label{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;color:#087e87;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}
+    .pub-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:28px}
+    .pub-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+    .pub-card h3{line-height:1.35;margin:0 0 12px;font-size:1.17rem}
+    .pub-card p{font-size:.93rem;color:var(--muted);margin-bottom:16px}
+    .pub-card .view{display:inline-block;margin-top:10px}
+    .tech-symbol{position:relative}
+    .tech-symbol:after{content:'HL7';position:absolute;bottom:-7px;right:-10px;background:#fff;border:1px solid #bbdfe7;color:#086b85;padding:0px 5px;border-radius:5px;font-size:10px;font-weight:900}
+    .tech-symbol.fhir:after{content:'FHIR';color:#ad5c12;border-color:#efdbc3}
+    @media(max-width:820px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pub-layout{grid-template-columns:1fr}}
+    @media(max-width:560px){.cert-grid{grid-template-columns:1fr}.cert-card img{height:190px}}
+
+    /* Branded technical logos supplied by the portfolio owner */
+    .brand-logo{width:38px;height:38px;object-fit:contain;display:block}
+    .symbol.brand-symbol{overflow:hidden;background:#fff;border:1px solid #deebef}
+    .symbol.brand-symbol .brand-logo{width:51px;height:43px}
+    .skill-brand{display:inline-flex;align-items:center;gap:8px}
+    .skill-brand img{width:23px;height:21px;object-fit:contain;mix-blend-mode:multiply}
+    .tool-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+    .tool-logo-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:116px;padding:16px 10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px #0b28400a}
+    .tool-logo-card img{width:100%;height:51px;object-fit:contain;mix-blend-mode:multiply}
+    .tool-logo-card span{font-size:.78rem;color:#335669;font-weight:750;text-align:center}
+    @media(max-width:760px){.tool-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
 <body>
   <!-- Crisp, self-contained line icons: no third-party files or scripts required. -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="svg-defs" viewBox="0 0 24 24">
+    <symbol id="ic-fire" viewBox="0 0 24 24"><path d="M13 2c2 4-.5 5-1 8 4-1 4-4 4-4 4 4 5 8 4 11-1 4-4 5-8 5s-8-3-8-8c0-4 2-7 5-10 0 4 2 5 2 5 0-3 0-5 2-7Z"/><path d="M12 13c2 2 3 4 2 6-.6 1-1.4 2-2.5 2S9 19.7 9 18s1.5-3.5 3-5Z"/></symbol>
+    <symbol id="ic-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8 12 6 22l6-3 6 3-2-10"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></symbol>
     <symbol id="ic-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 17v-5m5 5V7m5 10v-8"/></symbol>
     <symbol id="ic-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4m-7 0 3 3m-6-6 9 9M3 21l6-6m-5-3 8-8 8 8-8 8-8-8Z"/><path d="m2 22 5-5M9 9l6 6"/></symbol>
     <symbol id="ic-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-3 18"/></symbol>
@@ -118,7 +154,7 @@
     <div class="container nav">
       <a class="logo" href="#top">Fikru <span>Mekonnen</span></a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        <a href="#projects">Projects</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#education">Education</a><a href="#certifications">Certificates</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -134,8 +170,8 @@
           <div class="actions"><a class="btn" href="#projects">Explore my projects ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/fikru-mekonnen-b51b4493/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div>
         </div>
         <div class="portrait-wrap">
-          <!-- This uses your public GitHub profile picture. Later, replace the src with images/profile.jpg for a dedicated professional photo. -->
-          <img class="portrait" src="https://github.com/Fikru04.png" alt="Fikru Mekonnen professional profile photograph">
+          <!-- Portfolio headshot, stored locally for reliable display. -->
+          <img class="portrait" src="images/profile.jpg" alt="Fikru Mekonnen professional profile photograph">
           <span class="photo-caption">Public Health Informatics &amp; Global Health</span>
         </div>
       </div>
@@ -145,22 +181,58 @@
       <div class="section-head"><div><h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-layers"/></svg></span>Featured Projects</h2><div class="accent-line"></div><p class="section-note">A selection of professional initiatives and personal learning projects. Each card links directly to its GitHub repository.</p></div></div>
       <div class="cards">
         <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="chart icon"><use href="#ic-chart"/></svg></div><h3>Immunization IG Gap Tracking Dashboard</h3><p>A REDCap and Power BI approach to organizing, tracking, and reviewing issues raised during updates to the national immunization messaging implementation guide.</p><div class="pill-row"><span class="pill">REDCap</span><span class="pill">Power BI</span><span class="pill">HL7 v2.5.1</span></div><a class="view" href="https://github.com/Fikru04/immunization-ig-gap-tracking-dashboard" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
-        <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="code icon"><use href="#ic-code"/></svg></div><h3>HL7 Immunization Quality Demo</h3><p>An educational repository exploring HL7 immunization messaging and data-quality concepts using synthetic examples. Development is ongoing.</p><div class="pill-row"><span class="pill">HL7 v2.5.1</span><span class="pill">Immunization</span><span class="pill">Learning project</span></div><a class="view" href="https://github.com/Fikru04/hl7-immunization-quality-demo" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
-        <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="layers icon"><use href="#ic-layers"/></svg></div><h3>FHIR Learning Lab</h3><p>Hands-on FHIR R4 learning with synthetic Patient resources, HAPI FHIR test-server API requests, searches, resource updates, and validation exercises. Additional modules are in progress.</p><div class="pill-row"><span class="pill">FHIR R4</span><span class="pill">REST APIs</span><span class="pill">JSON</span></div><a class="view" href="https://github.com/Fikru04/fhir-learning-lab" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol brand-symbol"><img class="brand-logo" src="images/logos/hl7.png" alt="HL7 International logo"></div><h3>HL7 Immunization Quality Demo</h3><p>An educational repository exploring HL7 immunization messaging and data-quality concepts using synthetic examples. Development is ongoing.</p><div class="pill-row"><span class="pill">HL7 v2.5.1</span><span class="pill">Immunization</span><span class="pill">Learning project</span></div><a class="view" href="https://github.com/Fikru04/hl7-immunization-quality-demo" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
+        <article class="card"><div class="symbol brand-symbol"><img class="brand-logo" src="images/logos/fhir.png" alt="FHIR logo"></div><h3>FHIR Learning Lab</h3><p>Hands-on FHIR R4 learning with synthetic Patient resources, HAPI FHIR test-server API requests, searches, resource updates, and validation exercises. Additional modules are in progress.</p><div class="pill-row"><span class="pill">FHIR R4</span><span class="pill">REST APIs</span><span class="pill">JSON</span></div><a class="view" href="https://github.com/Fikru04/fhir-learning-lab" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
         <article class="card"><div class="symbol"><svg class="icon" role="img" aria-label="users icon"><use href="#ic-users"/></svg></div><h3>GEEKS Ethiopia Digital Health Fellowship</h3><p>A portfolio of digital-health mentorship, workforce development, and capacity-building work supporting informatics fellows in Ethiopia.</p><div class="pill-row"><span class="pill">Global health</span><span class="pill">Mentorship</span><span class="pill">Digital health</span></div><a class="view" href="https://github.com/Fikru04/GEEKS-ethiopia-digital-health-fellowship" target="_blank" rel="noopener noreferrer">Explore repository →</a></article>
       </div>
     </section>
 
     <section id="expertise" class="container" style="padding-top:0">
       <div class="two-col">
-        <div class="panel"><h3 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-gear"/></svg></span>Core Expertise</h3><div class="skill-cloud"><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-link"/></svg>HL7 v2.5.1</span><span class="skill">Immunization Information Systems</span><span class="skill">Implementation Guides</span><span class="skill">IGAMT &amp; P-ACT</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-layers"/></svg>FHIR R4 (foundational)</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-chart"/></svg>REDCap</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-chart"/></svg>Power BI</span><span class="skill">Epidemiology</span><span class="skill">Public Health Surveillance</span><span class="skill">Data Quality</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-shield"/></svg>Laboratory Quality Systems</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-users"/></svg>Workforce Development</span></div></div>
+        <div class="panel"><h3 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-gear"/></svg></span>Core Expertise</h3><div class="skill-cloud"><span class="skill skill-brand"><img src="images/logos/hl7.png" alt="" loading="lazy">HL7 v2.5.1</span><span class="skill">Immunization Information Systems</span><span class="skill">Implementation Guides</span><span class="skill">IGAMT &amp; P-ACT</span><span class="skill skill-brand"><img src="images/logos/fhir.png" alt="" loading="lazy">FHIR R4 (foundational)</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-chart"/></svg>REDCap</span><span class="skill skill-brand"><img src="images/logos/power-bi.png" alt="" loading="lazy">Power BI</span><span class="skill">Epidemiology</span><span class="skill">Public Health Surveillance</span><span class="skill">Data Quality</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-shield"/></svg>Laboratory Quality Systems</span><span class="skill"><svg class="icon tiny-icon" aria-hidden="true"><use href="#ic-users"/></svg>Workforce Development</span></div></div>
         <div class="panel"><h3 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-target"/></svg></span>Professional Highlights</h3><ul class="highlight"><li>Public Health Informatics Fellow at CDC, supporting immunization data interoperability.</li><li>Contributor to national HL7 v2.5.1 immunization implementation guide update activities.</li><li>Experience supporting jurisdictional IIS teams and digitizing local implementation guides.</li><li>International experience in laboratory services, disease surveillance, and digital health capacity building.</li></ul></div>
       </div>
     </section>
 
+
+    <section id="tools" class="container" style="padding-top:0">
+      <h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-gear"/></svg></span>Tools &amp; Standards</h2>
+      <div class="accent-line"></div>
+      <p class="section-note">Standards and analytical tools I use professionally or explore through ongoing technical training and portfolio projects.</p>
+      <div class="tool-logo-grid">
+        <div class="tool-logo-card"><img src="images/logos/hl7.png" loading="lazy" alt="HL7 International logo"><span>HL7 v2.5.1</span></div>
+        <div class="tool-logo-card"><img src="images/logos/fhir.png" loading="lazy" alt="FHIR logo"><span>FHIR R4 · Learning</span></div>
+        <div class="tool-logo-card"><img src="images/logos/power-bi.png" loading="lazy" alt="Power BI logo"><span>Power BI</span></div>
+        <div class="tool-logo-card"><img src="images/logos/r.png" loading="lazy" alt="R programming logo"><span>R</span></div>
+        <div class="tool-logo-card"><img src="images/logos/python.png" loading="lazy" alt="Python logo"><span>Python</span></div>
+      </div>
+    </section>
     <section id="about"><div class="container"><h2>About Me</h2><div class="accent-line"></div><p style="margin-top:22px">I bring more than two decades of experience across laboratory science, public health, academic leadership, surveillance, and health informatics. My career began with clinical laboratory practice and laboratory quality improvement before expanding into epidemiology, digital health, and public health data interoperability.</p><p>In my CDC fellowship, I have supported HL7 v2.5.1 immunization messaging implementation guide work and collaborated with jurisdictional Immunization Information System teams. I also continue building hands-on FHIR R4 skills through structured training and personal practice projects. My goal is to help public health teams turn complex data requirements into practical, useful solutions.</p></div></section>
 
     <section id="education" class="container"><h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-graduation"/></svg></span>Education &amp; Credentials</h2><div class="accent-line"></div><div class="credential-row" style="margin-top:24px"><div class="credential">MPH — Epidemiology<small>Jimma University</small></div><div class="credential">MSc — Health Professionals Education<small>Degree awarded by Edna Adan University, Somaliland.<br>Completed with teaching collaboration through the King’s Somaliland Partnership, King’s College London (UK).</small><a class="partner-link" href="https://www.kcl.ac.uk/ksp" target="_blank" rel="noopener noreferrer">About the partnership ↗</a></div><div class="credential">BSc — Medical Laboratory Technology<small>Addis Ababa University</small></div></div><p class="section-note" style="margin-top:17px">Additional professional training includes AIRA's Immunization Messaging Course, Fundamentals of IIS: HL7 Basics, and Advanced HL7 for IIS.</p></section>
+
+    <section id="certifications" class="container" style="padding-top:0">
+      <div class="section-head"><div><h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-award"/></svg></span>Certificates &amp; Professional Training</h2><div class="accent-line"></div><p class="section-note">Selected credentials and completion certificates. Click any certificate to view it at full size.</p></div></div>
+      <div class="cert-grid"><article class="cert-card"><a class="image-link" href="images/certificates/cdc-fellowship.png" target="_blank" rel="noopener" aria-label="View CDC Public Health Informatics Fellowship certificate"><img src="images/certificates/cdc-fellowship.png" loading="lazy" alt="Certificate: CDC Public Health Informatics Fellowship"></a><div class="cert-card-body"><h3>CDC Public Health Informatics Fellowship</h3><p>CDC<br>Completed July 2024</p><a class="view" href="images/certificates/cdc-fellowship.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="cert-card"><a class="image-link" href="images/certificates/ascpi.png" target="_blank" rel="noopener" aria-label="View MLS(ASCPi) Certification certificate"><img src="images/certificates/ascpi.png" loading="lazy" alt="Certificate: MLS(ASCPi) Certification"></a><div class="cert-card-body"><h3>MLS(ASCPi) Certification</h3><p>ASCP Board of Certification<br>Valid through June 2028</p><a class="view" href="images/certificates/ascpi.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="cert-card"><a class="image-link" href="images/certificates/aira.png" target="_blank" rel="noopener" aria-label="View AIRA Immunization Messaging Course certificate"><img src="images/certificates/aira.png" loading="lazy" alt="Certificate: AIRA Immunization Messaging Course"></a><div class="cert-card-body"><h3>AIRA Immunization Messaging Course</h3><p>American Immunization Registry Association<br>2023 · Five-week course</p><a class="view" href="images/certificates/aira.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="cert-card"><a class="image-link" href="images/certificates/advanced-hl7.png" target="_blank" rel="noopener" aria-label="View Advanced HL7 for IIS certificate"><img src="images/certificates/advanced-hl7.png" loading="lazy" alt="Certificate: Advanced HL7 for IIS"></a><div class="cert-card-body"><h3>Advanced HL7 for IIS</h3><p>Public Health Informatics Institute<br>2022</p><a class="view" href="images/certificates/advanced-hl7.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="cert-card"><a class="image-link" href="images/certificates/hl7-basics.png" target="_blank" rel="noopener" aria-label="View Fundamentals of IIS: HL7 Basics certificate"><img src="images/certificates/hl7-basics.png" loading="lazy" alt="Certificate: Fundamentals of IIS: HL7 Basics"></a><div class="cert-card-body"><h3>Fundamentals of IIS: HL7 Basics</h3><p>Public Health Informatics Institute<br>2022</p><a class="view" href="images/certificates/hl7-basics.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="cert-card"><a class="image-link" href="images/certificates/geeks.png" target="_blank" rel="noopener" aria-label="View GEEKS Tier 2 Mentor Completion certificate"><img src="images/certificates/geeks.png" loading="lazy" alt="Certificate: GEEKS Tier 2 Mentor Completion"></a><div class="cert-card-body"><h3>GEEKS Tier 2 Mentor Completion</h3><p>ICAP / GEEKS Ethiopia<br>December 2022</p><a class="view" href="images/certificates/geeks.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="cert-card"><a class="image-link" href="images/certificates/snomed.png" target="_blank" rel="noopener" aria-label="View SNOMED CT Foundation Course certificate"><img src="images/certificates/snomed.png" loading="lazy" alt="Certificate: SNOMED CT Foundation Course"></a><div class="cert-card-body"><h3>SNOMED CT Foundation Course</h3><p>SNOMED International<br>2026</p><a class="view" href="images/certificates/snomed.png" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article></div>
+    </section>
+    <section id="publications" style="background:#e9f4f7"><div class="container">
+       <h2 class="with-icon"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#ic-book"/></svg></span>Research &amp; Publications</h2><div class="accent-line"></div>
+       <p class="section-note">Selected published research across public health, clinical care, health education, and global health. Additional work is listed on my Google Scholar profile.</p>
+       <div class="pub-layout">
+         <article class="pub-card"><span class="mini-label">Journal of Tropical Medicine · 2022</span><h3>Assessment of Polypharmacy, Drug Use Patterns, and Associated Factors at the Edna Adan University Hospital, Hargeisa, Somaliland</h3><p>Coauthor (published as Fikru Debebe). Examined prescribing patterns and associated factors in 1,140 patient records.</p><a class="view" href="https://doi.org/10.1155/2022/2858987" target="_blank" rel="noopener noreferrer">Read article ↗</a></article>
+         <article class="pub-card"><span class="mini-label">Social Psychiatry and Psychiatric Epidemiology · 2021 online</span><h3>Research, education and capacity building priorities for violence, abuse and mental health in low- and middle-income countries: an international qualitative survey</h3><p>Coauthor. International research identifying priorities for research, training, and capacity-building across low- and middle-income countries.</p><a class="view" href="https://doi.org/10.1007/s00127-021-02061-5" target="_blank" rel="noopener noreferrer">Read article ↗</a></article>
+         <article class="pub-card"><span class="mini-label">African Educational Research Journal · 2020</span><h3>Evaluating the effectiveness of ‘learning by doing’ teaching strategy in a research methodology course, Hargeisa, Somaliland</h3><p>Author. Examined student experiences with an active-learning approach in a research methods course.</p><a class="view" href="https://www.netjournals.org/z_AERJ_19_008.html" target="_blank" rel="noopener noreferrer">Read article ↗</a></article>
+         <article class="pub-card"><span class="mini-label">BMJ Global Health · 2018</span><h3>Gender equality in the global health workplace: learning from a Somaliland–UK paired institutional partnership</h3><p>Coauthor. Collaborative research on gender equality and professional experiences within a Somaliland–UK global health partnership.</p><a class="view" href="https://doi.org/10.1136/bmjgh-2018-001073" target="_blank" rel="noopener noreferrer">Read article ↗</a></article>
+         <article class="pub-card"><span class="mini-label">Master's thesis · Jimma University · 2014</span><h3>Seroprevalence of hepatitis B surface antigen (HBsAg) and associated factors among pregnant women in Jigjiga, Ethiopia</h3><p>MPH thesis examining hepatitis B surface antigen prevalence and associated factors in antenatal-care settings.</p><a class="view" href="https://repository.ju.edu.et/bitstream/handle/123456789/3362/THESIS%20-AFTER%20DEFENSE.pdf?isAllowed=y&amp;sequence=1" target="_blank" rel="noopener noreferrer">View thesis ↗</a></article>
+         <article class="pub-card"><span class="mini-label">Full research profile</span><h3>Explore all publications on Google Scholar</h3><p>Visit my research profile for the full list of articles, citation information, and additional publications.</p><a class="view" href="https://scholar.google.com/citations?user=1ucmmyMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">View my Google Scholar ↗</a></article>
+       </div>
+    </div></section>
   </main>
 
   <footer id="contact"><div class="container"><h2>Let's Connect</h2><p>Interested in public health informatics, immunization interoperability, digital health, laboratory systems, or global health collaboration? I'd be glad to connect.</p><div class="footer-links"><a href="mailto:fdhaleluya0@gmail.com">Email me ↗</a><a href="https://github.com/Fikru04" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/fikru-mekonnen-b51b4493/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="fineprint">© 2026 Fikru Mekonnen · Portfolio projects include professional experience and independently developed learning materials.</div></div></footer>
